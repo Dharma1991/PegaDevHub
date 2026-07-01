@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Processing Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="editor-layout-body">
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code"></i> JSON Processing Workspace
+        </div>
+        <nav class="sub-actions-nav">
+            <a href="index.html">Home</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="textcompare.html">Compare</a>
+            <a href="base64.html">Base64</a>
+            
+            <div class="nav-dropdown">
+                <button class="dropbtn">Utilities <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; margin-left: 6px; transition: transform 0.2s;"></i></button>
+                <div class="dropdown-content">
+                    <a href="time.html"><i class="fa-regular fa-clock"></i> Time Sync</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-fingerprint"></i> UUID Generator</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-certificate"></i> JWT Decoder</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-code"></i> Regex Tester</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-palette"></i> Color Studio</a>
+                </div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+                    <div class="slider">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+                    </div>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <div class="workspace">
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-file-code"></i> Raw Input Document</span>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-bolt" title="Load Sample" onclick="pasteSampleJson()"></i>
+                    <i class="fa-solid fa-trash-can" title="Clear All Input" onclick="clearJson()"></i>
+                </span>
+            </div>
+            <textarea id="jsonInput" placeholder="Paste unformatted strings or raw JSON content here..."></textarea>
+            <div class="panel-footer">Buffer Source View</div>
+        </div>
+
+        <div class="control-actions">
+            <div class="file-drop-area">
+                <i class="fa-solid fa-file-arrow-up"></i>
+                <span>Upload Document</span>
+                <input type="file" id="fileInput" accept=".json, .txt, text/*" onchange="handleFileSelect(event, 'jsonInput')">
+            </div>
+            
+            <button class="action-btn" onclick="validateJson()">
+                <i class="fa-solid fa-check-double"></i> Validate Format
+            </button>
+            
+            <div class="convert-group">
+                <select id="convertTarget" class="action-select">
+                    <option value="xml">Convert to XML</option>
+                    <option value="yaml">Convert to YAML</option>
+                    <option value="csv">Convert to CSV</option>
+                </select>
+                <button class="action-btn" onclick="executeConversion()">Transform Payload</button>
+            </div>
+
+            <hr class="divider">
+            
+            <button class="action-btn primary-action" onclick="formatJson()">Beautify / Format</button>
+            <button class="action-btn" onclick="minifyJson()">Minify / Compact</button>
+            <button class="action-btn" onclick="copyOutputData()">Copy Result</button>
+            <button class="action-btn text-link" onclick="downloadJson()">Download File</button>
+        </div>
+
+        <div class="editor-panel" id="outputPanel">
+            <div class="panel-toolbar">
+                <div class="view-tabs">
+                    <button id="tabTree" class="tab-btn active" onclick="switchOutputView('tree')">
+                        <i class="fa-solid fa-folder-tree"></i> Tree Viewer
+                    </button>
+                    <button id="tabText" class="tab-btn" onclick="switchOutputView('text')">
+                        <i class="fa-solid fa-code"></i> Viewer
+                    </button>
+                </div>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-copy" title="Copy Output" onclick="copyOutputData()"></i>
+                    <i class="fa-solid fa-expand" title="Toggle Fullscreen (Esc)" onclick="toggleFullscreen()"></i>
+                </span>
+            </div>
+            
+            <div id="jsonTreeViewer" class="json-viewer-container">
+                <div class="empty-state">Output payload will render here...</div>
+            </div>
+            <textarea id="jsonOutputText" style="display: none;"></textarea>
+
+            <div class="panel-footer">Render Channel View</div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

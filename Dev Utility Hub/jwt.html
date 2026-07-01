@@ -1,0 +1,16 @@
+<div class="workspace" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div class="editor-panel">
+        <div class="panel-toolbar"><span><i class="fa-solid fa-key"></i> Encoded Token</span></div>
+        <textarea id="jwtInput" style="height: 500px;" placeholder="Paste JWT here..." oninput="decodeJWT()"></textarea>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="editor-panel">
+            <div class="panel-toolbar"><span>Header (Algorithm & Type)</span></div>
+            <textarea id="jwtHeader" style="height: 150px;" readonly></textarea>
+        </div>
+        <div class="editor-panel">
+            <div class="panel-toolbar"><span>Payload (Data & Claims)</span></div>
+            <textarea id="jwtPayload" style="height: 330px;" readonly></textarea>
+        </div>
+    </div>
+</div>

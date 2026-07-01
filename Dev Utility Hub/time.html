@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Sync Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .time-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; display: block; color: var(--text-muted); }
+        .dynamic-panel { height: auto !important; padding-bottom: 20px; overflow: visible !important; }
+        
+        .btn-yellow {
+            background-color: var(--brand-yellow) !important;
+            color: var(--brand-teal-dark) !important;
+            border: none !important;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: filter 0.2s;
+            font-size: 0.85rem;
+        }
+        .btn-yellow:hover { filter: brightness(0.95); }
+
+        /* Dual Clock Dashboard Styles */
+        .clock-dashboard {
+            background: var(--surface-bg);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .clock-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 25px;
+        }
+        .clock-section-title {
+            color: var(--brand-teal);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .clock-description {
+            background: #ffffff;
+            padding: 15px 20px;
+            border-left: 4px solid var(--brand-teal);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+        }
+        [data-theme="dark"] .clock-description { background: var(--surface-card); }
+    </style>
+</head>
+<body class="editor-layout-body">
+    
+    <header class="navbar">
+        <div class="logo"><i class="fa-regular fa-clock"></i> Time Sync Studio</div>
+        <nav class="sub-actions-nav">
+            <a href="index.html">Home</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="textcompare.html">Compare</a>
+            <a href="base64.html">Base64</a>
+            
+            <div class="nav-dropdown">
+                <button class="dropbtn">Utilities <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; margin-left: 6px;"></i></button>
+                <div class="dropdown-content">
+                    <a href="time.html"><i class="fa-regular fa-clock"></i> Time Sync</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-fingerprint"></i> UUID Generator</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-certificate"></i> JWT Decoder</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-code"></i> Regex Tester</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-palette"></i> Color Studio</a>
+                </div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+                    <div class="slider">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+                    </div>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <div class="workspace" style="max-width: 96%; margin: 30px auto; display: flex; flex-direction: column; gap: 20px; padding-right: 10px;">
+        
+        <div class="editor-panel dynamic-panel">
+            <div class="panel-toolbar"><span><i class="fa-solid fa-database"></i> Pega Clipboard Timestamp Decoder</span></div>
+            <div style="padding: 20px 20px 0 20px; display: flex; gap: 15px; align-items: flex-start; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label class="time-label" style="margin: 0;">Paste Pega GMT Timestamp</label>
+                        <button class="btn-yellow" onclick="generateCurrentPegaGMT()" style="padding: 4px 10px; font-size: 0.75rem;">Get Current GMT <i class="fa-solid fa-clock-rotate-left" style="margin-left: 4px;"></i></button>
+                    </div>
+                    <input type="text" id="pegaTimeInput" class="dropdown-select" style="margin-bottom: 0;" placeholder="e.g., 20260630T153000.000 GMT" oninput="convertPegaTime()">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <label class="time-label">Local System Time Output</label>
+                    <input type="text" id="pegaTimeOutput" class="dropdown-select" style="margin-bottom: 0; background: var(--surface-bg); font-weight: 600; color: var(--brand-teal); transition: all 0.2s;" readonly>
+                </div>
+            </div>
+            <div id="pegaRowsContainer">
+        </div>
+    </div>
+
+        <div class="editor-panel dynamic-panel" style="margin-top: 20px;">
+            <div class="panel-toolbar"><span><i class="fa-solid fa-file-lines"></i> Pega Log Timestamp Normalizer</span></div>
+            <div style="padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                     <div>
+                        <label class="time-label">Paste Log Timestamp Line</label>
+            <input type="text" id="logInput" class="dropdown-select" placeholder="e.g. 2026-07-01 10:35:54,123" oninput="convertLogTime()">
+            </div>
+                <div>
+                    <label class="time-label">Normalized Output (GMT)</label>
+                    <input type="text" id="logOutput" class="dropdown-select" style="background: var(--surface-bg); color: var(--brand-teal);" readonly>
+                </div>
+            </div>
+            <div id="logRowsContainer">
+        </div>
+    </div>
+
+        <div class="editor-panel dynamic-panel" style="margin-bottom: 20px;">
+            <div class="panel-toolbar"><span><i class="fa-solid fa-globe"></i> Live Global Sync Matrix</span></div>
+            <div style="padding: 20px; display: grid; grid-template-columns: 320px 1fr; gap: 30px; align-items: start;">
+                
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <div class="clock-card">
+                        <label class="time-label gmt-unbold">Reference (GMT)</label>
+                        <div class="clock-wrapper">
+                            <div class="analog-face">
+                                <div class="hand hour-hand" id="gmt-hr"></div>
+                                <div class="hand min-hand" id="gmt-min"></div>
+                                <div class="hand sec-hand" id="gmt-sec"></div>
+                                <div class="clock-center"></div>
+                            </div>
+                            <div id="gmt-text" class="analog-digital-clock">00:00:00</div>
+                        </div>
+                    </div>
+
+                    <div class="clock-card" style="border: 1px solid var(--brand-teal); background: rgba(0, 76, 84, 0.02);">
+                        <label class="time-label gmt-unbold" style="color: var(--brand-teal);" id="targetClockLabel">Target Timezone</label>
+                        <div class="clock-wrapper">
+                            <div class="analog-face" style="border-color: var(--brand-teal);">
+                                <div class="hand hour-hand" id="tgt-hr"></div>
+                                <div class="hand min-hand" id="tgt-min"></div>
+                                <div class="hand sec-hand" id="tgt-sec"></div>
+                                <div class="clock-center"></div>
+                            </div>
+                            <div id="tgt-text" class="analog-digital-clock" style="color: var(--brand-teal);">00:00:00</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    
+                    <div class="tz-info-box">
+                        <div id="tzTitle" class="tz-title">London (UTC)</div>
+                        <div id="tzDesc" class="tz-desc">Greenwich Mean Time. The universal reference time for global sync.</div>
+                    </div>
+
+                    <div>
+                        <label class="time-label gmt-unbold" style="margin-bottom: 8px;">Select Global Offset (-12 to +14)</label>
+                        <div id="gmtCardContainer" class="gmt-grid-compact">
+                            </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="editor-panel dynamic-panel">
+            <div class="panel-toolbar"><span><i class="fa-solid fa-stopwatch"></i> UNIX Epoch Time Sync</span></div>
+            <div style="padding: 20px 20px 0 20px; display: flex; gap: 30px; flex-wrap: wrap;">
+                <div style="background: var(--surface-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; text-align: center; flex: 1; min-width: 250px;">
+                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;">Live Current Epoch</div>
+                    <div id="liveEpochDisplay" style="font-size: 2.2rem; font-weight: 700; font-family: 'Consolas', monospace; color: var(--brand-teal); letter-spacing: 2px;">----------</div>
+                </div>
+                <div style="flex: 2; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label class="time-label" style="margin: 0;">Convert Specific UNIX Timestamp</label>
+                        <button class="btn-yellow" onclick="fetchCurrentEpoch()">Fetch Live Time <i class="fa-solid fa-bolt"></i></button>
+                    </div>
+                    <input type="number" id="epochInput" class="dropdown-select" placeholder="e.g. 1718000000" oninput="convertEpoch()">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+                        <div><label class="time-label">Local System Time:</label> <input type="text" id="epochLocal" class="dropdown-select" readonly></div>
+                        <div><label class="time-label">UTC / GMT:</label> <input type="text" id="epochUTC" class="dropdown-select" readonly></div>
+        </div>
+
+                              
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Diff Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="editor-layout-body">
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code-compare"></i> Text Diff Studio
+        </div>
+        <nav class="sub-actions-nav">
+            <a href="index.html">Home</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="textcompare.html">Compare</a>
+            <a href="base64.html">Base64</a>
+            
+            <div class="nav-dropdown">
+                <button class="dropbtn">Utilities <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; margin-left: 6px; transition: transform 0.2s;"></i></button>
+                <div class="dropdown-content">
+                    <a href="time.html"><i class="fa-regular fa-clock"></i> Time Sync</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-fingerprint"></i> UUID Generator</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-certificate"></i> JWT Decoder</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-code"></i> Regex Tester</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-palette"></i> Color Studio</a>
+                </div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+                    <div class="slider">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+                    </div>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <div class="workspace">
+        
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-file-lines"></i> Original Text (A)</span>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-copy" title="Copy Source A" onclick="copySourceText('textA')"></i>
+                    <input type="file" id="fileA" style="display: none;" accept=".txt,.json,.xml,.js,.html,.css,.csv" onchange="handleTextUpload(this, 'textA')">
+                    <i class="fa-solid fa-upload" title="Upload Reference File" onclick="document.getElementById('fileA').click()"></i>
+                    <i class="fa-solid fa-trash-can" title="Clear Panel" onclick="document.getElementById('textA').value=''; compareText();"></i>
+                </span>
+            </div>
+            <textarea id="textA" style="height: 450px; resize: vertical; font-family: monospace; font-size: 0.85rem;" placeholder="Paste or upload original text here..."></textarea>
+            <div class="panel-footer">Baseline Source Buffer</div>
+        </div>
+
+        <div class="control-actions">
+            <button class="action-btn primary-action" onclick="compareText()">Compare Streams <i class="fa-solid fa-bolt"></i></button>
+            <button class="action-btn" onclick="swapText()"><i class="fa-solid fa-arrow-right-arrow-left"></i> Swap Inputs</button>
+            <button class="action-btn" onclick="clearDiffAll()">Clear Canvas</button>
+            <div class="brand-subtext">Enterprise Hub Tool</div>
+        </div>
+
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-file-lines"></i> Modified Text (B)</span>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-copy" title="Copy Source B" onclick="copySourceText('textB')"></i>
+                    <input type="file" id="fileB" style="display: none;" accept=".txt,.json,.xml,.js,.html,.css,.csv" onchange="handleTextUpload(this, 'textB')">
+                    <i class="fa-solid fa-upload" title="Upload Modified File" onclick="document.getElementById('fileB').click()"></i>
+                    <i class="fa-solid fa-trash-can" title="Clear Panel" onclick="document.getElementById('textB').value=''; compareText();"></i>
+                </span>
+            </div>
+            <textarea id="textB" style="height: 450px; resize: vertical; font-family: monospace; font-size: 0.85rem;" placeholder="Paste or upload modified text here to compare..."></textarea>
+            <div class="panel-footer">Comparison Target Buffer</div>
+        </div>
+    </div>
+           
+    </div>
+
+    <div class="container" style="max-width: 100%; padding: 0 20px 40px 20px;">
+        <div class="editor-panel" id="diffPanel">
+            <div class="panel-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <span id="diffStatusMessage" style="display: flex; align-items: center;">
+                    <i class="fa-solid fa-magnifying-glass-chart" style="margin-right: 8px;"></i> Diff Comparison Matrix
+                </span>
+                
+                <div class="view-tabs" style="display: flex; gap: 5px; margin-right: auto; margin-left: 20px;">
+                    <button id="btnDiffSplit" class="tab-btn active" onclick="setDiffViewMode('split')"><i class="fa-solid fa-table-columns"></i> Split</button>
+                    <button id="btnDiffUnified" class="tab-btn" onclick="setDiffViewMode('unified')"><i class="fa-solid fa-bars"></i> Unified</button>
+                </div>
+
+                <span class="toolbar-actions" style="display: flex; gap: 8px; align-items: center;">
+                    <button class="action-btn btn-sync" onclick="mergeText()">
+                        Sync (B → A)
+                    </button>
+                    <button class="action-btn" onclick="saveDiffResult()" style="padding: 4px 12px; font-size: 0.8rem; background: var(--brand-yellow); color: var(--brand-teal-dark); border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                        <i class="fa-solid fa-download"></i> Save
+                    </button>
+                    <div style="width: 1px; height: 16px; background: #cbd5e1; margin: 0 4px;"></div>
+                    <i class="fa-solid fa-expand" title="Toggle Fullscreen (Esc)" onclick="togglePanelFullscreen(this)"></i>
+                </span>
+            </div>
+            
+            <div id="diffOutputContainer">
+                 <div class="diff-viewer">
+                     <div class="empty-state" style="padding: 45px; text-align: center;">Workspace idle. Provide data inputs and select 'Compare Streams' to trace payload deltas.</div>
+                 </div>
+            </div>
+            
+            <div class="panel-footer">Enterprise Hub Tool</div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

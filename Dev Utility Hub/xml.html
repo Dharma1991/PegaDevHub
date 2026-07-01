@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML Processing Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        /* Sleek Info Banner Styling */
+        .info-banner {
+            background-color: #e0f2fe;
+            border-left: 4px solid #0ea5e9;
+            color: #0369a1;
+            padding: 12px 20px;
+            margin: 20px auto 0;
+            max-width: 1200px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .info-banner i { font-size: 1.1rem; }
+        
+        /* Dropdown Styling */
+        .dropdown-select {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: #ffffff;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .dropdown-select:hover { border-color: var(--secondary-color); }
+        .dropdown-select:focus { outline: none; border-color: var(--secondary-color); }
+    </style>
+</head>
+<body class="editor-layout-body">
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-code"></i> XML Processing Workspace
+        </div>
+        <nav class="sub-actions-nav">
+            <a href="index.html">Home</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="textcompare.html">Compare</a>
+            <a href="base64.html">Base64</a>
+            
+            <div class="nav-dropdown">
+                <button class="dropbtn">Utilities <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; margin-left: 6px; transition: transform 0.2s;"></i></button>
+                <div class="dropdown-content">
+                    <a href="uuid.html"><i class="fa-solid fa-fingerprint"></i> UUID Generator</a>
+                    <a href="jwt.html"><i class="fa-solid fa-certificate"></i> JWT Decoder</a>
+                    <a href="regex.html"><i class="fa-solid fa-code"></i> Regex Tester</a>
+                    <a href="color.html"><i class="fa-solid fa-palette"></i> Color Studio</a>
+                    <a href="time.html"><i class="fa-regular fa-clock"></i> Time Sync</a>
+                </div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+                    <div class="slider">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+                    </div>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <div class="info-banner">
+        <i class="fa-solid fa-circle-info"></i>
+        <span><strong>Note:</strong> Format your XML to clean it up. Enter dirty, minified XML code to beautify, format, and prettify. Make your XML easier to read.</span>
+    </div>
+
+    <div class="workspace">
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-file-code"></i> Raw Input Document</span>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-file-import" title="Load Sample XML" onclick="pasteSampleXml()"></i>
+                    <i class="fa-solid fa-trash-can" title="Clear Input" onclick="document.getElementById('xmlInput').value=''"></i>
+                </span>
+            </div>
+            <textarea id="xmlInput" placeholder="Paste raw XML data stream here to format, validate, and parse..."></textarea>
+            <div class="panel-footer">Input Source Buffer</div>
+        </div>
+
+        <div class="control-actions">
+            <button class="action-btn primary-action" onclick="formatXml()">Format Stream <i class="fa-solid fa-bolt"></i></button>
+            <button class="action-btn" onclick="minifyXml()">Minify XML</button>
+            <button class="action-btn" id="wrapToggleBtn" onclick="toggleXmlWrap()">Wrap Lines</button>
+            
+            <hr style="width: 80%; border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+            
+            <select class="dropdown-select" id="convertDropdown">
+                <option value="" disabled selected>Convert Data To...</option>
+                <option value="json">Convert To JSON</option>
+                <option value="csv">Convert To CSV</option>
+                <option value="tsv">Convert To TSV</option>
+                <option value="excel">Convert To Excel</option>
+                <option value="yaml">Convert To YAML</option>
+                <option value="sql">Convert To SQL</option>
+                <option value="html">Convert To HTML</option>
+                <option value="text">Convert To TEXT</option>
+                <option value="pdf">Convert To PDF</option>
+            </select>
+            <button class="action-btn primary-action" onclick="executeTransform()" style="width: 100%; margin-top: 2px;">Transform Payload</button>
+
+            <hr style="width: 80%; border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;">
+            
+            <input type="file" id="xmlFileInput" accept=".xml,.txt" onchange="handleXmlUpload(event)" style="display: none;">
+            <button class="action-btn" onclick="document.getElementById('xmlFileInput').click()">
+                <i class="fa-solid fa-upload"></i> Upload File
+            </button>
+            
+            <button class="action-btn" onclick="document.getElementById('xmlInput').value=''">Clear Data</button>
+            <button class="action-btn text-link" onclick="copyXmlOutput()">Copy Result</button>
+            <button class="action-btn text-link" onclick="downloadXml()">Download File</button>
+            
+            <div class="brand-subtext">Enterprise Hub Tool</div>
+        </div>
+
+        <div class="editor-panel" id="outputPanel">
+            <div class="panel-toolbar">
+                <div class="view-tabs">
+                    <button id="tabXmlTree" class="tab-btn active" onclick="switchXmlOutputView('tree')">
+                        <i class="fa-solid fa-folder-tree"></i> Tree Viewer
+                    </button>
+                    <button id="tabXmlText" class="tab-btn" onclick="switchXmlOutputView('text')">
+                        <i class="fa-solid fa-code"></i> Raw Text
+                    </button>
+                    <button id="tabXmlPreview" class="tab-btn" onclick="switchXmlOutputView('preview')" style="display: none;">
+                        <i class="fa-solid fa-file-pdf"></i> Preview
+                    </button>
+                </div>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-copy" title="Copy Output" onclick="copyXmlOutput()"></i>
+                    <i class="fa-solid fa-expand" title="Toggle Fullscreen" onclick="togglePanelFullscreen(this)"></i>
+                </span>
+            </div>
+            
+            <div id="xmlTreeViewer" class="json-viewer-container">
+                <div class="empty-state">Output payload will render here...</div>
+            </div>
+            <textarea id="xmlOutputText" style="display: none;" readonly></textarea>
+            
+            <div id="xmlPreviewContainer" class="json-viewer-container" style="display: none; background-color: #ffffff; overflow-y: auto;"></div>
+
+            <div class="panel-footer">Render Channel View</div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+    <script src="xml-script.js"></script>
+</body>
+</html>

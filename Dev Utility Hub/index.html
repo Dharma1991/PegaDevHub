@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Utility Hub v1.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-toolbox"></i> Developer Utility Hub
+        </div>
+       <nav class="sub-actions-nav">
+            <a href="index.html">Home</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="textcompare.html">Compare</a>
+            <a href="base64.html">Base64</a>
+            
+            <div class="nav-dropdown">
+                <button class="dropbtn">Utilities <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; margin-left: 6px; transition: transform 0.2s;"></i></button>
+                <div class="dropdown-content">
+                    <a href="time.html"><i class="fa-regular fa-clock"></i> Time Sync</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-fingerprint"></i> UUID Generator</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-certificate"></i> JWT Decoder</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-code"></i> Regex Tester</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-palette"></i> Color Studio</a>
+                </div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+                    <div class="slider">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+                    </div>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <main id="homePage" class="container">
+        <div class="hero-banner">
+            <h1>Innovation Workspace</h1>
+            <p>Your streamlined utilities environment. High-performance formatting, validation, and engineering tools built for modern development pipelines.</p>
+        </div>
+
+        <h2>Core Platform Utilities</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search developer tools (e.g., 'JSON', 'JWT', 'Time')..." onkeyup="searchUtilities()">
+        </div>
+
+        <div class="grid">
+            <a href="json.html" class="tool-card">
+                <h3><i class="fa-solid fa-code" style="color:var(--brand-teal); margin-right:8px;"></i> JSON Formatter</h3>
+                <p>Pretty print, minify, validate, and parse raw JSON data streams instantly.</p>
+            </a>
+            <a href="xml.html" class="tool-card">
+                <h3><i class="fa-solid fa-file-code" style="color:var(--brand-teal); margin-right:8px;"></i> XML Formatter</h3>
+                <p>Format structured XML payloads with customizable element indentation properties.</p>
+            </a>
+            <a href="textcompare.html" class="tool-card">
+                <h3><i class="fa-solid fa-code-compare" style="color:var(--brand-teal); margin-right:8px;"></i> Text Compare</h3>
+                <p>Execute line-by-line semantic diff matching between separate text strings.</p>
+            </a>
+            <a href="base64.html" class="tool-card">
+                <h3><i class="fa-solid fa-shield-halved" style="color:var(--brand-teal); margin-right:8px;"></i> Base64 Studio</h3>
+                <p>Encode and decode strings, files, and documents to standard Base64 payloads.</p>
+            </a>            
+                        
+            <a href="time.html" class="tool-card">
+                <h3><i class="fa-regular fa-clock" style="color:var(--brand-teal); margin-right:8px;"></i> Time Sync</h3>
+                <p>Convert UNIX timestamps and synchronize global timezones (GMT/EST/CST).</p>
+            </a>
+            <a href="color.html" class="tool-card disabled">
+                <h3><i class="fa-solid fa-palette" style="color:var(--brand-teal); margin-right:8px;"></i> Color Studio</h3>
+                <p>Translate UI color codes seamlessly between HEX, RGB, and HSL formats.</p>
+            </a>
+            <a href="#" class="tool-card disabled">
+                <h3><i class="fa-solid fa-fingerprint" style="color:var(--brand-teal); margin-right:8px;"></i> UUID Generator</h3>
+                <p>Generate bulk, cryptographically secure UUID v4 strings for database keys.</p>
+            </a>
+            <a href="jwt.html" class="tool-card disabled">
+                <h3><i class="fa-solid fa-certificate" style="color:var(--brand-teal); margin-right:8px;"></i> JWT Decoder</h3>
+                <p>Securely inspect JSON Web Token headers, payloads, and expiration signatures.</p>
+            </a>
+            <a href="regex.html" class="tool-card disabled">
+                <h3><i class="fa-solid fa-magnifying-glass" style="color:var(--brand-teal); margin-right:8px;"></i> Regex Tester</h3>
+                <p>Evaluate regular expressions against target text with real-time highlighting.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        Developer Utility Hub v1.0<br>
+        Engineered with excellence by the Peganeers team
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base64 Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
+    <script src="https://unpkg.com/docx-preview/dist/docx-preview.min.js"></script>
+    
+    <style>
+        /* ... keep all your existing styles here ... */
+    </style>
+</head>
+<body class="editor-layout-body">
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i> Base64 Studio
+        </div>
+       <nav class="sub-actions-nav">
+            <a href="index.html">Home</a>
+            <a href="json.html">JSON</a>
+            <a href="xml.html">XML</a>
+            <a href="textcompare.html">Compare</a>
+            <a href="base64.html">Base64</a>
+            
+            <div class="nav-dropdown">
+                <button class="dropbtn">Utilities <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; margin-left: 6px; transition: transform 0.2s;"></i></button>
+                <div class="dropdown-content">
+                    <a href="time.html"><i class="fa-regular fa-clock"></i> Time Sync</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-fingerprint"></i> UUID Generator</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-certificate"></i> JWT Decoder</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-code"></i> Regex Tester</a>
+                    <a href="#" class="disabled"><i class="fa-solid fa-palette"></i> Color Studio</a>
+                </div>
+            </div>
+
+            <div class="theme-switch-wrapper" title="Toggle Dark/Light Mode">
+                <label class="theme-switch" for="themeToggle">
+                    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this.checked)">
+                    <div class="slider">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+                    </div>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <div class="workspace">
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-font"></i> Input Source</span>
+                <span class="toolbar-actions">
+                    <i class="fa-solid fa-copy" title="Copy Source" onclick="copySourceText('b64Input')"></i>
+                    <input type="file" id="b64FileInput" style="display: none;" onchange="handleB64Upload(this)">
+                    <i class="fa-solid fa-upload" title="Mount Document/Image" onclick="document.getElementById('b64FileInput').click()"></i>
+                    <i class="fa-solid fa-trash-can" title="Clear Panel" onclick="clearB64()"></i>
+                </span>
+            </div>
+            <textarea id="b64Input" placeholder="Paste text, Base64 payload, or upload a file (PDF/Img/Word)..."></textarea>
+            <div class="panel-footer">Raw Data / Base64 Buffer</div>
+        </div>
+
+        <div class="control-actions">
+            <select id="b64Mode" class="dropdown-select">
+                <optgroup label="Data Encoding (To Base64)">
+                    <option value="encode_text">Plain Text ➔ Base64 Payload</option>
+                    <option value="encode_file">Binary File (PDF/Img) ➔ Base64 Payload</option>
+                    <option value="encode_word">Word Document (.docx) ➔ Base64 Payload</option>
+                </optgroup>
+                <optgroup label="Payload Decoding (From Base64)">
+                    <option value="decode_text">Base64 Payload ➔ Plain Text</option>
+                    <option value="decode_pdf">Base64 Payload ➔ Render PDF Document</option>
+                    <option value="decode_img">Base64 Payload ➔ Render Image Asset</option>
+                    <option value="decode_word">Base64 Payload ➔ Word Document (.docx)</option>
+                </optgroup>
+            </select>
+
+            <label class="checkbox-container" title="Formats Base64 for Web URLs and JWTs">
+                <input type="checkbox" id="b64UrlSafe"> Apply URL-Safe Encoding
+            </label>
+
+            <button class="action-btn primary-action" onclick="executeB64Conversion()">Process Payload <i class="fa-solid fa-bolt"></i></button>
+            <button class="action-btn" onclick="swapB64()"><i class="fa-solid fa-arrow-right-arrow-left"></i> Swap Panels</button>
+            <button class="action-btn" onclick="clearB64()">Clear Canvas</button>
+            <div class="brand-subtext">Enterprise Hub Tool</div>
+        </div>
+
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-file-export"></i> Processed Output</span>
+                <span class="toolbar-actions" style="display: flex; gap: 10px; align-items: center;">
+                    <button class="action-btn" onclick="downloadB64Result()" style="padding: 2px 10px; font-size: 0.8rem; background: var(--brand-yellow); color: var(--brand-teal-dark); border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                        <i class="fa-solid fa-download"></i> Download Result
+                    </button>
+                    <div style="width: 1px; height: 16px; background: #cbd5e1;"></div>
+                    <i class="fa-solid fa-copy" title="Copy Output" onclick="copySourceText('b64OutputText')"></i>
+                    <i class="fa-solid fa-expand" title="Toggle Fullscreen (Esc)" onclick="togglePanelFullscreen(this)"></i>
+                </span>
+            </div>
+            
+            <textarea id="b64OutputText" placeholder="Resulting Base64 string or plain text will render here..."></textarea>
+            
+            <div id="b64PreviewContainer" style="display: none;">
+                </div>
+            
+            <div class="panel-footer" id="b64FooterLabel">Converted Data Stream</div>
+        </div>
+    </div>
+    
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

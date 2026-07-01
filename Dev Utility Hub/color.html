@@ -1,0 +1,13 @@
+<div class="workspace" style="max-width: 600px; margin: 0 auto; display: block;">
+    <div class="editor-panel" style="padding: 20px;">
+        <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+            <input type="color" id="colorPicker" value="#0ea5e9" style="width: 100px; height: 100px; border: none; cursor:pointer;" oninput="syncColor('picker')">
+            <div style="flex: 1;">
+                <label style="font-weight:bold;">HEX Code</label>
+                <input type="text" id="colorHex" value="#0ea5e9" style="width: 100%; padding: 10px; margin-bottom: 10px;" oninput="syncColor('hex')">
+                <label style="font-weight:bold;">RGB Value</label>
+                <input type="text" id="colorRgb" value="rgb(14, 165, 233)" style="width: 100%; padding: 10px;" readonly>
+            </div>
+        </div>
+    </div>
+</div>

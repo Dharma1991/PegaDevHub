@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure UUID Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="editor-layout-body">
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-fingerprint"></i> UUID Generator
+        </div>
+        <nav class="sub-actions-nav">
+            <a href="index.html">HOME</a>
+            <a href="json.html">JSON WORKSPACE</a>
+            <a href="xml.html">XML WORKSPACE</a>
+            <a href="textcompare.html">TEXT COMPARE</a>
+            <a href="base64.html">BASE64</a>
+            <a href="uuid.html" class="active">UUID GENERATOR</a>
+        </nav>
+    </header>
+
+    <div class="workspace" style="max-width: 900px; margin: 40px auto; display: block;">
+        
+        <div class="editor-panel">
+            <div class="panel-toolbar">
+                <span><i class="fa-solid fa-key"></i> Secure UUID v4 Generator</span>
+                <span class="toolbar-actions" style="display: flex; gap: 10px; align-items: center;">
+                    <button class="action-btn" onclick="copyUUIDs()" style="padding: 4px 12px; font-size: 0.8rem; background: var(--brand-teal); color: white; border: none; border-radius: 4px; cursor: pointer;">
+                        <i class="fa-solid fa-copy"></i> Copy Output
+                    </button>
+                    <div style="width: 1px; height: 16px; background: #cbd5e1;"></div>
+                    <i class="fa-solid fa-trash-can" title="Clear Panel" onclick="clearUUIDs()"></i>
+                </span>
+            </div>
+            
+            <div style="padding: 15px 20px; background-color: #f8fafc; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <label for="uuidCount" style="font-size: 0.9rem; font-weight: 500; color: var(--text-main);">Number of UUIDs to generate (1-500):</label>
+                <input type="number" id="uuidCount" value="10" min="1" max="500" style="padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 4px; width: 80px; font-size: 0.9rem;">
+                
+                <button class="action-btn primary-action" onclick="generateUUIDs()" style="padding: 6px 16px;">
+                    Generate UUIDs <i class="fa-solid fa-bolt"></i>
+                </button>
+                <button class="action-btn" onclick="clearUUIDs()" style="padding: 6px 16px;">Clear</button>
+            </div>
+
+            <textarea id="uuidOutput" style="height: 400px; resize: vertical; font-family: 'Consolas', 'Monaco', monospace; font-size: 0.95rem; line-height: 1.6; padding: 20px; background-color: #ffffff;" placeholder="Generated UUIDs will appear here..." readonly></textarea>
+            
+            <div class="panel-footer">Cryptographically Secure Random Output</div>
+        </div>
+        
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<div class="workspace" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+    <div class="editor-panel">
+        <div class="panel-toolbar" style="display:flex; gap: 10px;">
+            <input type="text" id="regexPattern" placeholder="Expression (e.g. \b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b)" style="flex: 1; padding: 8px; border:1px solid #ccc; border-radius:4px;" oninput="testRegex()">
+            <input type="text" id="regexFlags" placeholder="Flags (g, i, m)" value="gi" style="width: 80px; padding: 8px; border:1px solid #ccc; border-radius:4px;" oninput="testRegex()">
+        </div>
+        <textarea id="regexInput" style="height: 450px;" placeholder="Paste test string here..." oninput="testRegex()"></textarea>
+    </div>
+    <div class="editor-panel">
+        <div class="panel-toolbar"><span><i class="fa-solid fa-list-check"></i> Match Results</span></div>
+        <div id="regexOutput" style="height: 450px; overflow-y:auto; padding:20px; font-family: monospace; background: var(--surface-bg);"></div>
+    </div>
+</div>
